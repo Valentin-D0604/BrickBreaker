@@ -3,6 +3,6 @@ class Behavior
 {
 
 public : 
-	void Update(dt);
+	void Update(float dt);
 };
 

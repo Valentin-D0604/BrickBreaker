@@ -1,11 +1,12 @@
 #pragma once
-#include "vector"
+#include <iostream>
+#include "Scene.h"
 
 class SceneManager
 {
-	std::vector<scene>
+	std::vector<Scene*> scenes;
 public : 
-	void setScene() {}
-	void GetScene() {}
+	void setScene();
+	void GetScene();
 };
 
