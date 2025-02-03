@@ -1,10 +1,7 @@
 #include "pch.h"
 #include "GameManager.h"
-#include "SFML/Graphics.hpp"
-#include "Component.h"
-#include "Entity.h"
-#include "Transform2D.h"
 #include "Scene.h"
+#include "SpriteRender.h"
 void GameManager::Init() {
     Play();
 }
@@ -23,7 +20,7 @@ void GameManager::Play() {
         }
         float dt = clock.restart().asSeconds();
         Entity entity;
-        entity.AddComponent<Transform2D>();
+        entity.AddComponent<SpriteRender>();
         window.clear();
         Scene scene;
         window.display();
