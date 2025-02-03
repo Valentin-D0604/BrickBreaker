@@ -2,6 +2,7 @@
 #include "GameManager.h"
 #include "Scene.h"
 #include "SpriteRender.h"
+#include "Transform2D.h"
 void GameManager::Init() {
     Play();
 }
@@ -19,8 +20,7 @@ void GameManager::Play() {
                 window.close();
         }
         float dt = clock.restart().asSeconds();
-        Entity entity;
-        entity.AddComponent<SpriteRender>();
+
         window.clear();
         Scene scene;
         window.display();

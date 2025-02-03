@@ -1,17 +1,27 @@
 #pragma once
-#include "SFML/Graphics.hpp"
 #include "Component.h"
-
+/*
 class Entity
 {
 	int ID;
-	sf::Sprite sprite;
-	std::vector<Component> Components;
+	std::vector<Component*> Components;
 public : 
 	template<typename T>
 	T* AddComponent();
 	template<typename T>
 	T* GetComponent();
-	sf::Sprite GetSprite();// ?
 };
 
+
+template<typename T>
+T* Entity::AddComponent() {
+	T* t = new T();
+	Components.push_back(t); // ?
+	return t;
+}
+
+template<typename T>
+T* Entity::GetComponent() {
+	return 0;
+}
+*/

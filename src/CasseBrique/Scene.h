@@ -1,18 +1,16 @@
 #pragma once
 #include <iostream>
 #include <vector>
-#include "SFML/Graphics.hpp"
-#include "Entity.h"
+#include "Component.h"
 
 class Scene
 {
-	std::vector<Entity> entities;
-	std::vector<Component> comps;
+	//std::vector<Entity> entities;
+	std::vector<Component*> comps;
 public :
 	void Updates();
 	void Draw();
-	template<typename T>
-	T* AddEntity();
+	Component* AddEntity();
 	template<typename T>
 	T* Get();
 	template<typename T>
@@ -20,3 +18,12 @@ public :
 
 };
 
+template<typename T>
+T* Scene::Get() {
+
+}
+
+template<typename T>
+T* Scene::Getall() {
+
+}

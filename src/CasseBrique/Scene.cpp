@@ -10,17 +10,7 @@ void Scene::Draw() {
 
 }
 
-template<typename T>
-T* Scene::AddEntity() {
-
+Component* Scene::AddEntity() {
+	return 0;
 }
 
-template<typename T>
-T* Scene::Get() {
-
-}
-
-template<typename T>
-T* Scene::Getall() {
-
-}
