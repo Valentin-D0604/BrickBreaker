@@ -17,7 +17,10 @@ void GameManager::Play() {
     SceneManager sceneManager;
     sceneManager.AddScene(scene);
     sceneManager.setScene(0);
-
+    Transform2D entity;
+    SpriteRender* sprite = new SpriteRender(); 
+    sprite = entity.Add<SpriteRender>();
+    
     while (window.isOpen())
     {
         sf::Event event;

@@ -20,14 +20,10 @@ public :
 
 template<typename T>
 T* Scene::Get() {
-	for (Component compo : comps) {
-		compo = compo.Get<T>();
-		 if (compo) {
-			 return compo;
-		 }
-		 else {
-			 return 0;
-		 }
+	for (Component* comp : comps) {
+		if (T* result = dynamic_cast<T*>(comp)) {
+			return result;
+		}
 	}
 	return 0;
 }

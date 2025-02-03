@@ -1,8 +1,8 @@
 #include "pch.h"
 #include "SpriteRender.h"
 
-SpriteRender::SpriteRender(const std::string& texturePath) {
-    texture.loadFromFile(texturePath);
+SpriteRender::SpriteRender() {
+    texture.loadFromFile("texturePath");
     sprite.setTexture(texture);
 }
 
