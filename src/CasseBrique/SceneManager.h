@@ -6,7 +6,7 @@ class SceneManager
 {
 	std::vector<Scene*> scenes;
 public : 
-	void setScene();
+	void setScene(int scene);
 	void GetScene();
 };
 

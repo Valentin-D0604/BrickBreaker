@@ -6,16 +6,10 @@ public:
     sf::Sprite sprite;
     sf::Texture texture;
 
-    SpriteRender(const std::string& texturePath) {
-        texture.loadFromFile(texturePath);
-        sprite.setTexture(texture);
-    }
-
+    SpriteRender(const std::string& texturePath);
     void Awake() override;
     void Start() override;
-    void draw(sf::RenderTarget& target, sf::RenderStates states) const override {
-        target.draw(sprite, states);
-    }
+    void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };
 
 
