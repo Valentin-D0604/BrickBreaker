@@ -2,15 +2,18 @@
 #include "Scene.h"
 
 
-void Scene::Updates() {
-
+void Scene::Updates(float dt) {
+	for (auto& comp : comps) {
+		//comp.Update(dt);
+	}
 }
 
-void Scene::Draw() {
-
+ void Scene::draw(sf::RenderTarget& target, sf::RenderStates states) const {
+	
 }
 
-Component* Scene::AddEntity() {
-	return 0;
+Component* Scene::AddComponent(Component* comp) {
+	comps.push_back(comp);
+	return comp;
 }
 

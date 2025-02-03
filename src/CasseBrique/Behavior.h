@@ -1,5 +1,7 @@
 #pragma once
-class Behavior
+#include "Component.h"
+
+class Behavior : public Component
 {
 
 public : 

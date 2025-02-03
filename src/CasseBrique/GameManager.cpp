@@ -3,6 +3,8 @@
 #include "Scene.h"
 #include "SpriteRender.h"
 #include "Transform2D.h"
+#include "SceneManager.h"
+
 void GameManager::Init() {
     Play();
 }
@@ -10,6 +12,11 @@ void GameManager::Init() {
 void GameManager::Play() {
     sf::Clock clock;
     sf::RenderWindow window(sf::VideoMode(800, 600), "CasseBrick");
+
+    Scene* scene = new Scene();
+    SceneManager sceneManager;
+    sceneManager.AddScene(scene);
+    sceneManager.setScene(0);
 
     while (window.isOpen())
     {
@@ -22,7 +29,6 @@ void GameManager::Play() {
         float dt = clock.restart().asSeconds();
 
         window.clear();
-        Scene scene;
         window.display();
     }
     
