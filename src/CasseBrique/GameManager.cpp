@@ -5,6 +5,11 @@
 #include "Transform2D.h"
 #include "SceneManager.h"
 
+
+Scene* GameManager::GetCurrentScene() {
+    return 0;
+}
+
 void GameManager::Init() {
     Play();
 }
@@ -20,12 +25,12 @@ void GameManager::Play() {
     sceneManager.setScene(0);
 
 
-    Component* Paddle = new Transform2D();
+    Component* Paddle = scene->CreateEntity();
     Paddle->Add<Transform2D>(sceneManager);
     Paddle->Add<SpriteRender>(sceneManager);
 
-    scene->AddComponent(Paddle->Get<Transform2D>());
-    scene->AddComponent(Paddle->Get<SpriteRender>());
+    //scene->AddComponent(Paddle->Get<Transform2D>());
+    //scene->AddComponent(Paddle->Get<SpriteRender>());
 
     while (window.isOpen())
     {
@@ -38,9 +43,10 @@ void GameManager::Play() {
         float dt = clock.restart().asSeconds();
 
         window.clear(sf::Color::Black);
-        Paddle->Get<SpriteRender>()->draw(window, sf::BlendMax);
-        Paddle->Get<Transform2D>()->move(x = x+10, y = y+10);
+  /*      Paddle->Get<SpriteRender>()->draw(window, sf::BlendMax);
+        Paddle->Get<Transform2D>()->move(x = x+10, y = y+10);*/
         scene->Updates(dt);
+        window.draw(scene);
         window.display();
     }
     

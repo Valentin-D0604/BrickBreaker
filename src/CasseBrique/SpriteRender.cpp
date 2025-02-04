@@ -1,13 +1,14 @@
 #include "pch.h"
 #include "SpriteRender.h"
 #include "Transform2D.h"
-
+#include <iostream>
 SpriteRender::SpriteRender() {
     texture.loadFromFile("..\\..\\..\\res\\images.png");
     sprite.setTexture(texture);
 }
 
 void SpriteRender::draw(sf::RenderTarget& target, sf::RenderStates states) const {
+    states.transform.combine(Get<Transform2D>()->getTransform());
     target.draw(sprite, states);
 }
 
@@ -24,8 +25,8 @@ void SpriteRender::SetSPrite(const char* path) {
     sprite.setTexture(texture);
 }
 
-void SpriteRender::Update(float dt, Component* comp) {
-    
-    sprite.setPosition({comp->Get<Transform2D>()->GetPosX(),comp->Get<Transform2D>()->GetPosY() });
-        
-}
+//void SpriteRender::Update(float dt, Component* comp) {
+//    //sf::Vector2f pos = {comp->Get<Transform2D>()->GetPosX(), comp->Get<Transform2D>()->GetPosY() };
+//   // sprite.setPosition(pos);
+//    std::cout<< Get<Transform2D>()->getPosition().x << " ", Get<Transform2D>()->getPosition().y;
+//}

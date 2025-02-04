@@ -5,6 +5,6 @@ class Behavior : public Component
 {
 
 public : 
-	void Update(float dt);
+	virtual void Update(float dt) = 0;
 };
 
