@@ -1,10 +1,10 @@
 #pragma once
 #include <iostream>
 #include <vector>
-#include "Component.h"
+#include "SFML/Graphics.hpp"
 
+class Component;
 class Transform2D;
-
 class Scene : public sf::Drawable
 {
 	//std::vector<Entity> entities;
@@ -35,7 +35,7 @@ public :
 template<typename T>
 std::vector<T*> Scene::Getall() const {
 	std::vector<T*> ret;
-	for (Component* comp : components) {
+	for (Component* comp : comps) {
 		if (T* result = dynamic_cast<T*>(comp)) {
 			ret.push_back(result);
 		}

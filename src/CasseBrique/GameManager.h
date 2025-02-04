@@ -1,10 +1,13 @@
 #pragma once
 #include "SFML/Graphics.hpp"
-class scene;
+#include "SceneManager.h"
+
 class GameManager
 {
 	static GameManager* Minstance;
-public : 
+	SceneManager sceneManager;
+	int CurrentScene = 0;
+ public:
 	static GameManager* Getinstance();
 	void Init();
 	void Play();

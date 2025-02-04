@@ -26,10 +26,10 @@ void Scene::Updates(float dt) {
 
  void Scene::draw(sf::RenderTarget& target, sf::RenderStates states) const {
 	std::vector<Render*> b = Getall<Render>();
-
 	for (Render* t : b) {
 		target.draw(*t);
 	}
+
 }
 
 Component* Scene::AddComponent(Component* comp) {

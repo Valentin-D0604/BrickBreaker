@@ -1,52 +1,47 @@
 #pragma once
 #include "SFML/Graphics.hpp"
 #include "GameManager.h"
-class SceneManager;
-class Scene;
+
+//class GameManager;
 class Component
 {
 protected:
 	int id;
-	//std::vector<Component*> components;
 public : 
 	virtual void Awake() = 0;
 	virtual void Start() = 0;
-	//virtual void Update(float dt, Component* comp) = 0;
 	template <typename T>
-	T* Add(SceneManager& scene);
+	T* Add();
 	template <typename T>
 	T* Get() const; 
 	template <typename T>
-	T* GetAll() const;
-	//Component* GetType(int i) {
-	//	return components[i];
-	//}
+	std::vector<T*> GetAll() const;
 };
 
 
 template <typename T>
-T* Component::Add(SceneManager& scene) {
+T* Component::Add() {
 	T* t = new T();
 	t->id = id;
-	//GameManager::getinstance()->getcurrentscene().AddComponent(t);
-	//GameManager::Getinstance()->
-	//components.push_back(t);
-	//scene.GetScene().AddComponent(t);
+	GameManager::Getinstance()->GetCurrentScene()->AddComponent(t);
 	return t;
 }
 
 template <typename T>
 T* Component::Get() const {
-	//gamemanager::getinstance()->getcurrentscene().getall<T>()
-	// for pour check ID
-	return 0;
+	auto allComponents = GameManager::Getinstance()->GetCurrentScene()->Getall<T>();
+	for (T* comp : allComponents) {
+		if (comp->id == id) { // Vérifie si l'ID correspond
+			return comp;
+		}
+	}
+	return nullptr; // Retourne nullptr au lieu de `0`
 }
 
 template <typename T>
-T* Component::GetAll() const {
-	//gamemanager::getinstance()->getcurrentscene().getall<T>()
-// for pour check ID
-	return 0;
+std::vector<T*> Component::GetAll() const {
+	std::vector<T*> ret = GameManager::Getinstance()->GetCurrentScene()->Getall<T>();
+	return ret; // Retourner le vecteur valide
 }
 
 

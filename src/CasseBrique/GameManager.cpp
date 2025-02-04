@@ -7,7 +7,7 @@
 
 
 Scene* GameManager::GetCurrentScene() {
-    return 0;
+    return sceneManager.GetScene();
 }
 
 void GameManager::Init() {
@@ -20,17 +20,12 @@ void GameManager::Play() {
     sf::RenderWindow window(sf::VideoMode(800, 600), "enêtre de CasseBrick");
 
     Scene* scene = new Scene();
-    SceneManager sceneManager;
     sceneManager.AddScene(scene);
     sceneManager.setScene(0);
 
 
     Component* Paddle = scene->CreateEntity();
-    Paddle->Add<Transform2D>(sceneManager);
-    Paddle->Add<SpriteRender>(sceneManager);
-
-    //scene->AddComponent(Paddle->Get<Transform2D>());
-    //scene->AddComponent(Paddle->Get<SpriteRender>());
+    Paddle->Add<SpriteRender>();
 
     while (window.isOpen())
     {
@@ -46,7 +41,7 @@ void GameManager::Play() {
   /*      Paddle->Get<SpriteRender>()->draw(window, sf::BlendMax);
         Paddle->Get<Transform2D>()->move(x = x+10, y = y+10);*/
         scene->Updates(dt);
-        window.draw(scene);
+        window.draw(*scene);
         window.display();
     }
     

@@ -1,5 +1,5 @@
 #pragma once
-#include "Entity.h"
+#include "Component.h"
 
 class Transform2D : public Component, public sf::Transformable
 {
