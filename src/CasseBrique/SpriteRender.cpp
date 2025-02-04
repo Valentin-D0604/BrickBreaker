@@ -17,3 +17,8 @@ void SpriteRender::Awake() {
 void SpriteRender::Start() {
 
 }
+
+void SpriteRender::SetSPrite(const char* path) {
+    texture.loadFromFile(path);
+    sprite.setTexture(texture);
+}

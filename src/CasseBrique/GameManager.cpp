@@ -18,8 +18,7 @@ void GameManager::Play() {
     sceneManager.AddScene(scene);
     sceneManager.setScene(0);
     Transform2D entity;
-    SpriteRender* sprite = new SpriteRender(); 
-    sprite = entity.Add<SpriteRender>();
+    entity.Add<SpriteRender>();
     
     while (window.isOpen())
     {
