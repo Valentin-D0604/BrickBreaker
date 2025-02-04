@@ -2,6 +2,7 @@
 #include "Collider.h"
 
 bool Collider::Check() {
+	
 	return true;
 }
 

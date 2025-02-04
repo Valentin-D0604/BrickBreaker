@@ -1,11 +1,12 @@
 #include "pch.h"
 #include "Scene.h"
-
+#include "SpriteRender.h"
 
 void Scene::Updates(float dt) {
 	for (auto& comp : comps) {
-		//comp.Update(dt);
+		std::cout << "carrpte !";
 	}
+	std::cout << "\n";
 }
 
  void Scene::draw(sf::RenderTarget& target, sf::RenderStates states) const {

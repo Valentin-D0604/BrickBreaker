@@ -2,7 +2,7 @@
 #include "SpriteRender.h"
 
 SpriteRender::SpriteRender() {
-    texture.loadFromFile("texturePath");
+    texture.loadFromFile("..\\..\\..\\res\\images.png");
     sprite.setTexture(texture);
 }
 
