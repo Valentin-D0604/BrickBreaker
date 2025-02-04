@@ -9,6 +9,10 @@ void Transform2D::Start() {
 
 }
 
+void Transform2D::Update(float dt, Component* comp) {
+
+}
+
 void Transform2D::SetSize(float scaleX,float scaleY) {
 	scale({scaleX,scaleY});
 }

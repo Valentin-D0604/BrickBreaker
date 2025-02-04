@@ -1,6 +1,7 @@
 #pragma once
 #include "SFML/Graphics.hpp"
 
+class SceneManager;
 class Scene;
 class Component
 {
@@ -9,20 +10,24 @@ class Component
 public : 
 	virtual void Awake() = 0;
 	virtual void Start() = 0;
+	virtual void Update(float dt, Component* comp) = 0;
 	template <typename T>
-	T* Add(Scene* scene);
+	T* Add(SceneManager& scene);
 	template <typename T>
 	T* Get(); 
 	template <typename T>
 	T* GetAll();
+	Component* GetType(int i) {
+		return components[i];
+	}
 };
 
 
 template <typename T>
-T* Component::Add(Scene* scene) {
+T* Component::Add(SceneManager& scene) {
 	T* t = new T();
 	components.push_back(t);
-	//scene->AddComponent(t);
+	//scene.GetScene().AddComponent(t);
 	return t;
 }
 
@@ -40,3 +45,6 @@ template <typename T>
 T* Component::GetAll() {
 	return 0;
 }
+
+
+

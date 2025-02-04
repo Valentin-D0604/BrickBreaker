@@ -1,11 +1,17 @@
 #include "pch.h"
 #include "Scene.h"
 #include "SpriteRender.h"
+#include "Transform2D.h"
 
 void Scene::Updates(float dt) {
-	for (auto& comp : comps) {
-		std::cout << "carrpte !";
+	for (int i = 0; i < comps.size(); i++) {
+		comps[i]->Update(dt,comps[i]);
 	}
+	//for (auto& comp : comps) {
+	//	//if (comp->GetType(0) == comps[0]->Get<SpriteRender>()) {
+	//	//	std::cout << "parking";
+	//	
+	//}
 	std::cout << "\n";
 }
 

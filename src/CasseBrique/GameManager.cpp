@@ -10,6 +10,7 @@ void GameManager::Init() {
 }
 
 void GameManager::Play() {
+    int x = 10, y = 10;
     sf::Clock clock;
     sf::RenderWindow window(sf::VideoMode(800, 600), "enêtre de CasseBrick");
 
@@ -19,9 +20,9 @@ void GameManager::Play() {
     sceneManager.setScene(0);
 
 
-    Transform2D* Paddle = new Transform2D();
-    Paddle->Add<Transform2D>(scene);
-    Paddle->Add<SpriteRender>(scene);
+    Component* Paddle = new Transform2D();
+    Paddle->Add<Transform2D>(sceneManager);
+    Paddle->Add<SpriteRender>(sceneManager);
 
     scene->AddComponent(Paddle->Get<Transform2D>());
     scene->AddComponent(Paddle->Get<SpriteRender>());
@@ -38,6 +39,7 @@ void GameManager::Play() {
 
         window.clear(sf::Color::Black);
         Paddle->Get<SpriteRender>()->draw(window, sf::BlendMax);
+        Paddle->Get<Transform2D>()->move(x = x+10, y = y+10);
         scene->Updates(dt);
         window.display();
     }
