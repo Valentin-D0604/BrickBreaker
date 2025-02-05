@@ -1,13 +1,20 @@
 #include "pch.h"
 #include "Collider.h"
 
-bool Collider::Check() {
-	
-	return true;
+sf::FloatRect Collider::GetBounds() {
+    auto transform = Get<Transform2D>();
+    auto sprite = Get<SpriteRender>();
+    if (sprite) {
+        sf::FloatRect bounds = sprite->GetSprite().getGlobalBounds();
+        bounds.left += transform->getPosition().x;
+        bounds.top += transform->getPosition().y;
+        return bounds;
+    }
+    return sf::FloatRect();
 }
 
-bool Collider::CallCollision() {
-	return true;
+bool Collider::CallCollision(Collider* other) {
+    return GetBounds().intersects(other->GetBounds());
 }
 
 void Collider::Awake() {

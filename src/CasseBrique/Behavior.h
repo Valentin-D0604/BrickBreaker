@@ -3,7 +3,6 @@
 
 class Behavior : public Component
 {
-
 public : 
 	virtual void Update(float dt) = 0;
 };

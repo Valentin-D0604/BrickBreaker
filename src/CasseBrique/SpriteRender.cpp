@@ -3,8 +3,8 @@
 #include "Transform2D.h"
 #include <iostream>
 SpriteRender::SpriteRender() {
-    texture.loadFromFile("..\\..\\..\\res\\images.png");
-    sprite.setTexture(texture);
+   // texture.loadFromFile("..\\..\\..\\res\\images2.png");
+    //sprite.setTexture(texture);
 }
 
 void SpriteRender::draw(sf::RenderTarget& target, sf::RenderStates states) const {
@@ -23,6 +23,10 @@ void SpriteRender::Start() {
 void SpriteRender::SetSPrite(const char* path) {
     texture.loadFromFile(path);
     sprite.setTexture(texture);
+}
+
+sf::Sprite& SpriteRender::GetSprite() {
+    return sprite;
 }
 
 //void SpriteRender::Update(float dt, Component* comp) {

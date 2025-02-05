@@ -1,0 +1,33 @@
+#include "pch.h"
+#include "BallBehavior.h"
+
+void BallBehavior::Update(float dt) {
+    auto transform = Get<Transform2D>();
+    auto collider = Get<Collider>();
+
+    // Mise à jour de la position
+    transform->move(velocity * dt);
+
+    // Vérification des collisions avec les bords de la fenêtre
+    if (transform->getPosition().x <= -20 || transform->getPosition().x + collider->GetBounds().width-50 >= GameManager::Getinstance()->WindowSizeX()) {
+        velocity.x = -velocity.x;
+    }
+    if (transform->getPosition().y <= -20 || transform->getPosition().y + collider->GetBounds().height-50 >= GameManager::Getinstance()->WindowSizeY()) {
+        velocity.y = -velocity.y;
+    }
+
+    // Vérification des collisions avec d'autres entités
+    for (Collider* other : GetAll<Collider>()) {
+        if (other != collider && collider->CallCollision(other)) {
+            velocity.y = -velocity.y; // Rebondir verticalement
+        }
+    }
+}
+
+ void BallBehavior::Awake() {
+
+}
+
+ void BallBehavior::Start() {
+
+ }

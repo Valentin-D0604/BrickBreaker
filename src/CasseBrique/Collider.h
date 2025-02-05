@@ -1,10 +1,13 @@
 #pragma once
 #include "Component.h"
+#include "Transform2D.h"
+#include "SpriteRender.h"
+#include <vector>
 
 class Collider : public Component {
 public:
-    bool Check();
-    bool CallCollision();
+    sf::FloatRect GetBounds();
+    bool CallCollision(Collider* other);
     void Awake() override;
     void Start() override;
 };

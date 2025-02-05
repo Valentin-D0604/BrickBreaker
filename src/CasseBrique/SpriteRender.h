@@ -11,6 +11,7 @@ public:
     void Awake() override;
     void Start() override;
     void SetSPrite(const char* path);
+    sf::Sprite& GetSprite();
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };
 
