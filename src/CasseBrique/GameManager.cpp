@@ -5,6 +5,7 @@
 #include "Transform2D.h"
 #include "SceneManager.h"
 #include "BallBehavior.h"
+#include "PlayerBehavior.h"
 
 Scene* GameManager::GetCurrentScene() {
     return sceneManager.GetScene();
@@ -35,6 +36,7 @@ void GameManager::Play() {
     Component* Paddle = scene->CreateEntity();
     Paddle->Add<SpriteRender>();
     Paddle->Add<Collider>();
+    Paddle->Add<PlayerBehavior>();
     Paddle->Get<Transform2D>()->setPosition(250, 550);
     Paddle->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\images2.png");
 
