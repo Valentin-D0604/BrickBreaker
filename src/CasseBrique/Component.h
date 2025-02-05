@@ -16,6 +16,7 @@ public :
 	T* Get() const; 
 	template <typename T>
 	std::vector<T*> GetAll() const;
+	int GetID();
 };
 
 

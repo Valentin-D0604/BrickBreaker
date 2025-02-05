@@ -8,6 +8,7 @@ SpriteRender::SpriteRender() {
 }
 
 void SpriteRender::draw(sf::RenderTarget& target, sf::RenderStates states) const {
+    if (!Get<Transform2D>()) return;
     states.transform.combine(Get<Transform2D>()->getTransform());
     target.draw(sprite, states);
 }

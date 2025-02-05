@@ -7,3 +7,7 @@
  void Component::Start() {
 
  }
+
+ int Component::GetID() {
+	 return id;
+ }

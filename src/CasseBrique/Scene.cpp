@@ -5,20 +5,13 @@
 #include "Behavior.h"
 
 void Scene::Updates(float dt) {
-	//for (int i = 0; i < comps.size(); i++) {
-	//	comps[i]->Update(dt,comps[i]);
-	//}
-	////for (auto& comp : comps) {
-	////	//if (comp->GetType(0) == comps[0]->Get<SpriteRender>()) {
-	////	//	std::cout << "parking";
-	////	
-	////}
-	//std::cout << "\n";
 
 	std::vector<Behavior*> b = Getall<Behavior>();
 
 	for (Behavior* t : b) {
-		t->Update(dt);
+        if (std::find(comps.begin(), comps.end(), t) != comps.end()) {
+            t->Update(dt);
+        }
 	}
 
 
@@ -45,3 +38,27 @@ Transform2D* Scene::CreateEntity()
 	return t;
 }
 
+void Scene::RemoveEntity(Component* entity) {
+
+
+    std::vector<Component*> toRemove;
+    for (auto comp : comps) {
+        if (comp->Get<Component>() == entity) {
+            toRemove.push_back(comp);
+        }
+    }
+
+    for (auto comp : toRemove) {
+        auto it = std::find(comps.begin(), comps.end(), comp);
+        if (it != comps.end()) {
+            delete* it;
+            comps.erase(it);
+        }
+    }
+
+    auto it = std::find(comps.begin(), comps.end(), entity);
+    if (it != comps.end()) {
+        delete* it;
+        comps.erase(it);
+    }
+}

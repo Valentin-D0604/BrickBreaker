@@ -6,6 +6,7 @@
 #include "SceneManager.h"
 #include "BallBehavior.h"
 #include "PlayerBehavior.h"
+#include "BricksBehavior.h"
 
 Scene* GameManager::GetCurrentScene() {
     return sceneManager.GetScene();
@@ -48,6 +49,12 @@ void GameManager::Play() {
     Ball->Get< Transform2D>()->setScale({ 0.5,0.5 });
     Ball->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\circle.png");
 
+    Component* Brick = scene->CreateEntity();
+    Brick->Add<SpriteRender>();
+    Brick->Add<Collider>();
+    Brick->Add<BricksBehavior>();
+    Brick->Get<Transform2D>()->setPosition(50, 550);
+    Brick->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\images2.png");
     while (window.isOpen())
     {
         sf::Event event;
@@ -59,8 +66,6 @@ void GameManager::Play() {
         float dt = clock.restart().asSeconds();
 
         window.clear(sf::Color::Black);
-  /*      Paddle->Get<SpriteRender>()->draw(window, sf::BlendMax);
-        Paddle->Get<Transform2D>()->move(x = x+10, y = y+10);*/
         scene->Updates(dt);
         window.draw(*scene);
         window.display();

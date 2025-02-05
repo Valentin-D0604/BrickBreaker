@@ -4,6 +4,7 @@
 #include "SFML/Graphics.hpp"
 
 class Component;
+class BricksBehavior;
 class Transform2D;
 class Scene : public sf::Drawable
 {
@@ -18,7 +19,7 @@ public :
 	//T* Get();
 	template<typename T>
 	std::vector<T*> Getall() const;
-
+	void RemoveEntity(Component* Entity);
 	Transform2D* CreateEntity();
 };
 
