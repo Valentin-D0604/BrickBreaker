@@ -8,6 +8,12 @@
 #include "PlayerBehavior.h"
 #include "BricksBehavior.h"
 
+/*
+- need to spawn the bricks in the right place (use for W x,y)
+- need to fix collider bug 
+- need to add powerUp
+-other scene ?
+*/
 Scene* GameManager::GetCurrentScene() {
     return sceneManager.GetScene();
 }
