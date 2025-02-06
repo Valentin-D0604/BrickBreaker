@@ -50,6 +50,7 @@ void GameManager::Play() {
 
     int x = -90, y = 0;
     for (int i = 0; i < 21 ; i++) {
+
         Component* Bricks = scene->CreateEntity();
         Bricks->SetID(Bricks->GetID() + 1, Bricks);
         Bricks->Get<Transform2D>()->setScale(0.50, 0.50);
