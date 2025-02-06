@@ -22,10 +22,18 @@ void BallBehavior::Update(float dt) {
         std::cout << "you lose";
     }
 
+    if(transform->getPosition().y + collider->GetBounds().height - 50 >= GameManager::Getinstance()->WindowSizeY())
+	{
+		auto entity = Get<Component>();
+		GameManager::Getinstance()->GetCurrentScene()->RemoveEntity(entity);
+	}
+
     // Vérification des collisions avec d'autres entités
     for (Collider* other : GetAll<Collider>()) {
-        if (other != collider && collider->CallCollision(other)) {
-            velocity.y = -velocity.y; // Rebondir verticalement
+        if (transform->getPosition().y < 475) {
+            if (other != collider && collider->CallCollision(other)) {
+                velocity.y = -velocity.y; // Rebondir verticalement
+            }
         }
     }
 }

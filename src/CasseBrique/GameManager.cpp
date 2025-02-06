@@ -33,7 +33,7 @@ void GameManager::Play() {
     //int x = 10, y = 10;
     srand(time(NULL));
     sf::Clock clock;
-    sf::RenderWindow window (sf::VideoMode(800, 600), "enêtre de CasseBrick");
+    sf::RenderWindow window (sf::VideoMode(800, 600), "enï¿½tre de CasseBrick");
     Window = &window;
     Scene* scene = new Scene();
     sceneManager.AddScene(scene);
