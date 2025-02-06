@@ -22,12 +22,6 @@ void BallBehavior::Update(float dt) {
         std::cout << "you lose";
     }
 
-    if(transform->getPosition().y + collider->GetBounds().height - 50 >= GameManager::Getinstance()->WindowSizeY())
-	{
-		auto entity = Get<Component>();
-		GameManager::Getinstance()->GetCurrentScene()->RemoveEntity(entity);
-	}
-
     // Vérification des collisions avec d'autres entités
     for (Collider* other : GetAll<Collider>()) {
         if (transform->getPosition().y < 475) {
@@ -39,9 +33,12 @@ void BallBehavior::Update(float dt) {
 }
 
  void BallBehavior::Awake() {
-
+    Add<SpriteRender>();
+    Add<Collider>();
 }
 
  void BallBehavior::Start() {
-
+     Get<Transform2D>()->setPosition(250, 350);
+     Get< Transform2D>()->setScale({ 0.5,0.5 });
+     Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\circle.png");
  }

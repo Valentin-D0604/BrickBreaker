@@ -1,5 +1,6 @@
 #pragma once
 #include "Behavior.h"
+#include "Collider.h"
 #include "Transform2D.h"
 #include <SFML/Window/Keyboard.hpp>
 

@@ -12,6 +12,7 @@
 - need to add powerUp
 - other scene ? like lose and main menu
 */
+
 Scene* GameManager::GetCurrentScene() {
     return sceneManager.GetScene();
 }
@@ -30,36 +31,28 @@ float GameManager::WindowSizeY() {
 
 
 void GameManager::Play() {
-    //int x = 10, y = 10;
     srand(time(NULL));
     sf::Clock clock;
-    sf::RenderWindow window (sf::VideoMode(800, 600), "en�tre de CasseBrick");
+    sf::RenderWindow window (sf::VideoMode(800, 600), "enetre de CasseBrick");
     Window = &window;
     Scene* scene = new Scene();
     sceneManager.AddScene(scene);
     sceneManager.setScene(0);
 
     Component* Paddle = scene->CreateEntity();
-    Paddle->Add<SpriteRender>();
-    Paddle->Add<Collider>();
     Paddle->Add<PlayerBehavior>();
-    Paddle->Get<Transform2D>()->setPosition(250, 550);
-    Paddle->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\images2.png");
-    std::cout << Paddle->GetID() << "\n";
+    Paddle->Get<PlayerBehavior>()->Awake();
+
 
     Component* Ball = scene->CreateEntity();
-    Ball->Add<SpriteRender>();
-    Ball->Add<Collider>();
     Ball->Add<BallBehavior>();
-    Ball->Get<Transform2D>()->setPosition(250, 350);
-    Ball->Get< Transform2D>()->setScale({ 0.5,0.5 });
-    Ball->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\circle.png");
-    int x = -80, y = 0;
+    Ball->Get<BallBehavior>()->Awake();
 
-    for (int i = 0; i <= 25 ; i++) {
+    int x = -90, y = 0;
+    for (int i = 0; i < 21 ; i++) {
         Component* Bricks = scene->CreateEntity();
         Bricks->SetID(Bricks->GetID() + 1, Bricks);
-        Bricks->Get<Transform2D>()->setScale(0.40, 0.40);
+        Bricks->Get<Transform2D>()->setScale(0.50, 0.50);
         Bricks->Add<SpriteRender>();
         Bricks->Add<Collider>();
         int Bricktype = rand() % 2;
@@ -71,13 +64,15 @@ void GameManager::Play() {
             Bricks->Add<Bricks2Behavior>();
             Bricks->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\Bricks2.png");
         }
-        Bricks->Get<Transform2D>()->setPosition(x = x + 100, y);
-        if (x >= 800) {
-            x = -80;
+        Bricks->Get<Transform2D>()->setPosition(x = x + 110, y);
+        if (x >= 680) {
+            x = -90;
             y = y + 50;
         }
     }
 
+    Paddle->Get<PlayerBehavior>()->Start();
+    Ball->Get<BallBehavior>()->Start();
     while (window.isOpen())
     {
         sf::Event event;
