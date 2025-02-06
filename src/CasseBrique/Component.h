@@ -17,6 +17,7 @@ public :
 	template <typename T>
 	std::vector<T*> GetAll() const;
 	int GetID();
+	void SetID(int ID,Component* comp);
 };
 
 

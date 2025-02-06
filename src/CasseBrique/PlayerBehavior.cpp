@@ -20,7 +20,7 @@ void PlayerBehavior::Update(float dt) {
     }
 
     // Déplacement vers la droite
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right) && position.x < 800 - 100 || sf::Keyboard::isKeyPressed(sf::Keyboard::D) && position.x > 0) { // 100 = largeur du paddle
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right) && position.x < 800 - 200 || sf::Keyboard::isKeyPressed(sf::Keyboard::D) && position.x > 0) { // 100 = largeur du paddle
         Player->move({ speed * dt, 0 });
     }
 }
