@@ -12,9 +12,15 @@ void BallBehavior::Update(float dt) {
     if (transform->getPosition().x <= 0 || transform->getPosition().x + collider->GetBounds().width-50 >= GameManager::Getinstance()->WindowSizeX()) {
         velocity.x = -velocity.x;
     }
-    if (transform->getPosition().y <= 0 || transform->getPosition().y + collider->GetBounds().height-50 >= GameManager::Getinstance()->WindowSizeY()) {
+    if (transform->getPosition().y <= 0) {
         velocity.y = -velocity.y;
     }
+
+    if(transform->getPosition().y + collider->GetBounds().height - 50 >= GameManager::Getinstance()->WindowSizeY())
+	{
+		auto entity = Get<Component>();
+		GameManager::Getinstance()->GetCurrentScene()->RemoveEntity(entity);
+	}
 
     // Vérification des collisions avec d'autres entités
     for (Collider* other : GetAll<Collider>()) {
