@@ -9,10 +9,10 @@ void BallBehavior::Update(float dt) {
     transform->move(velocity * dt);
 
     // Vérification des collisions avec les bords de la fenêtre
-    if (transform->getPosition().x <= -20 || transform->getPosition().x + collider->GetBounds().width-50 >= GameManager::Getinstance()->WindowSizeX()) {
+    if (transform->getPosition().x <= 0 || transform->getPosition().x + collider->GetBounds().width-50 >= GameManager::Getinstance()->WindowSizeX()) {
         velocity.x = -velocity.x;
     }
-    if (transform->getPosition().y <= -20 || transform->getPosition().y + collider->GetBounds().height-50 >= GameManager::Getinstance()->WindowSizeY()) {
+    if (transform->getPosition().y <= 0 || transform->getPosition().y + collider->GetBounds().height-50 >= GameManager::Getinstance()->WindowSizeY()) {
         velocity.y = -velocity.y;
     }
 

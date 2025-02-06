@@ -13,7 +13,7 @@
 - need to fix collider bug 
 - ball need to disapear after hiting the ground, not bounce
 - need to add powerUp
--other scene ?
+- other scene ?
 */
 Scene* GameManager::GetCurrentScene() {
     return sceneManager.GetScene();
