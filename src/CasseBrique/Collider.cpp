@@ -14,7 +14,7 @@ sf::FloatRect Collider::GetBounds() {
     }
     return sf::FloatRect();
 }
-//-572662307
+
 bool Collider::CallCollision(Collider* other) {
     return GetBounds().intersects(other->GetBounds());
 }

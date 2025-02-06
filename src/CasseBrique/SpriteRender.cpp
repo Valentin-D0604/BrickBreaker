@@ -3,8 +3,7 @@
 #include "Transform2D.h"
 #include <iostream>
 SpriteRender::SpriteRender() {
-   // texture.loadFromFile("..\\..\\..\\res\\images2.png");
-    //sprite.setTexture(texture);
+
 }
 
 void SpriteRender::draw(sf::RenderTarget& target, sf::RenderStates states) const {
@@ -30,8 +29,3 @@ sf::Sprite& SpriteRender::GetSprite() {
     return sprite;
 }
 
-//void SpriteRender::Update(float dt, Component* comp) {
-//    //sf::Vector2f pos = {comp->Get<Transform2D>()->GetPosX(), comp->Get<Transform2D>()->GetPosY() };
-//   // sprite.setPosition(pos);
-//    std::cout<< Get<Transform2D>()->getPosition().x << " ", Get<Transform2D>()->getPosition().y;
-//}

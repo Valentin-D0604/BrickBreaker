@@ -14,7 +14,6 @@ void Scene::Updates(float dt) {
         }
 	}
 
-
 }
 
  void Scene::draw(sf::RenderTarget& target, sf::RenderStates states) const {

@@ -33,17 +33,17 @@ template <typename T>
 T* Component::Get() const {
 	auto allComponents = GameManager::Getinstance()->GetCurrentScene()->Getall<T>();
 	for (T* comp : allComponents) {
-		if (comp->id == id) { // Vérifie si l'ID correspond
+		if (comp && comp->id == id) {
 			return comp;
 		}
 	}
-	return nullptr; // Retourne nullptr au lieu de `0`
+	return nullptr;
 }
 
 template <typename T>
 std::vector<T*> Component::GetAll() const {
 	std::vector<T*> ret = GameManager::Getinstance()->GetCurrentScene()->Getall<T>();
-	return ret; // Retourner le vecteur valide
+	return ret; 
 }
 
 

@@ -6,7 +6,7 @@
 
 class PlayerBehavior : public Behavior {
 private:
-    float speed = 400.f; // Vitesse de déplacement
+    float speed = 400.f;
 
 public:
     void Awake() override;
