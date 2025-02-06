@@ -30,7 +30,7 @@ void BallBehavior::Update(float dt) {
 
     // Vérification des collisions avec d'autres entités
     for (Collider* other : GetAll<Collider>()) {
-        if (transform->getPosition().y < 454) {
+        if (transform->getPosition().y < 475) {
             if (other != collider && collider->CallCollision(other)) {
                 velocity.y = -velocity.y; // Rebondir verticalement
 				std::cout << "Collision" << std::endl;
