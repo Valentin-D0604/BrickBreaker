@@ -46,7 +46,7 @@ void GameManager::Play() {
     Paddle->Add<Collider>();
     Paddle->Add<PlayerBehavior>();
     Paddle->Get<Transform2D>()->setPosition(250, 550);
-    Paddle->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\images2.png");
+    Paddle->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\Paddle.png");
 
     Component* Ball = scene->CreateEntity();
     Ball->Add<SpriteRender>();
