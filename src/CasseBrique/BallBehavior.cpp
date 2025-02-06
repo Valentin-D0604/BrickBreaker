@@ -35,9 +35,12 @@ void BallBehavior::Update(float dt) {
 }
 
  void BallBehavior::Awake() {
-
+    Add<SpriteRender>();
+    Add<Collider>();
 }
 
  void BallBehavior::Start() {
-
+     Get<Transform2D>()->setPosition(250, 350);
+     Get< Transform2D>()->setScale({ 0.5,0.5 });
+     Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\circle.png");
  }

@@ -1,12 +1,15 @@
 #include "pch.h"
 #include "PlayerBehavior.h"
 
+
 void PlayerBehavior::Awake() {
-    // Initialisation si nécessaire
+    Add<SpriteRender>();
+    Add<Collider>();
 }
 
 void PlayerBehavior::Start() {
-    // Code à exécuter au début
+  Get<Transform2D>()->setPosition(250, 550);
+   Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\images2.png");
 }
 
 void PlayerBehavior::Update(float dt) {
