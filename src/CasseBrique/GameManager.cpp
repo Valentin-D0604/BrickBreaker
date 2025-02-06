@@ -7,13 +7,10 @@
 #include "BallBehavior.h"
 #include "PlayerBehavior.h"
 #include "BricksBehavior.h"
-
+#include "Bricks2Behavior.h"
 /*
-- need to fix brick bug
-- need to fix collider bug 
 - need to add powerUp
 - other scene ? like lose and main menu
--peut-être d'autre  type de brique genre une avec deux vie
 */
 Scene* GameManager::GetCurrentScene() {
     return sceneManager.GetScene();
@@ -57,19 +54,24 @@ void GameManager::Play() {
     Ball->Get<Transform2D>()->setPosition(250, 350);
     Ball->Get< Transform2D>()->setScale({ 0.5,0.5 });
     Ball->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\circle.png");
-    std::cout << Ball->GetID() << "\n";
     int x = -80, y = 0;
 
-    for (int i = 0; i <= 26 ; i++) {
+    for (int i = 0; i <= 25 ; i++) {
         Component* Bricks = scene->CreateEntity();
         Bricks->SetID(Bricks->GetID() + 1, Bricks);
         Bricks->Get<Transform2D>()->setScale(0.40, 0.40);
         Bricks->Add<SpriteRender>();
         Bricks->Add<Collider>();
-        Bricks->Add<BricksBehavior>();
+        int Bricktype = rand() % 2;
+        if (Bricktype == 0) {
+            Bricks->Add<BricksBehavior>();
+            Bricks->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\images2.png");
+        }
+        else if (Bricktype == 1) {
+            Bricks->Add<Bricks2Behavior>();
+            Bricks->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\Bricks2.png");
+        }
         Bricks->Get<Transform2D>()->setPosition(x = x + 100, y);
-        Bricks->Get<SpriteRender>()->SetSPrite("..\\..\\..\\res\\images2.png");
-        std::cout << Bricks->GetID() << std::endl;
         if (x >= 800) {
             x = -80;
             y = y + 50;
